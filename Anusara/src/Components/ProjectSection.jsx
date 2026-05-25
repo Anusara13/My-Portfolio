@@ -118,7 +118,7 @@ export const ProjectSection = () => {
                         className="cosmic-button w-fit flex items-center mx-auto gap-2"
                         target="_blank"
                         rel="noopener noreferrer"
-                        href="https://github.com/"
+                        href="https://github.com/Anusara13"
                     >
                         Check my Github <ArrowRight size={16} />
                     </a>
