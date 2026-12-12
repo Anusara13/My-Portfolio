@@ -1,23 +1,108 @@
 import { useState } from "react";
+import {
+  SiCss,
+  SiDocker,
+  SiExpress,
+  SiFigma,
+  SiGit,
+  SiGithub,
+  SiGraphql,
+  SiHtml5,
+  SiJavascript,
+  SiMongodb,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPostgresql,
+  SiReact,
+  SiTailwindcss,
+  SiTypescript,
+} from "react-icons/si";
+import { VscVscode } from "react-icons/vsc";
 
 const skills = [
-  { name: "HTML/CSS", level: 100, category: "frontend" },
-  { name: "JavaScript", level: 90, category: "frontend" },
-  { name: "React", level: 90, category: "frontend" },
-  { name: "TypeScript", level: 80, category: "frontend" },
-  { name: "Tailwind CSS", level: 70, category: "frontend" },
-  { name: "Next.js", level: 60, category: "frontend" },
+  {
+    name: "HTML/CSS",
+    category: "frontend",
+    logos: [
+      { Icon: SiHtml5, colorClass: "text-[#E34F26]" },
+      { Icon: SiCss, colorClass: "text-[#1572B6]" },
+    ],
+  },
+  {
+    name: "JavaScript",
+    category: "frontend",
+    logos: [{ Icon: SiJavascript, colorClass: "text-[#F7DF1E]" }],
+  },
+  {
+    name: "React",
+    category: "frontend",
+    logos: [{ Icon: SiReact, colorClass: "text-[#61DAFB]" }],
+  },
+  {
+    name: "TypeScript",
+    category: "frontend",
+    logos: [{ Icon: SiTypescript, colorClass: "text-[#3178C6]" }],
+  },
+  {
+    name: "Tailwind CSS",
+    category: "frontend",
+    logos: [{ Icon: SiTailwindcss, colorClass: "text-[#06B6D4]" }],
+  },
+  {
+    name: "Next.js",
+    category: "frontend",
+    logos: [{ Icon: SiNextdotjs, colorClass: "text-foreground" }],
+  },
 
-  { name: "Node.js", level: 80, category: "backend" },
-  { name: "Express", level: 70, category: "backend" },
-  { name: "MongoDB", level: 90, category: "backend" },
-  { name: "PostgreSQL", level: 85, category: "backend" },
-  { name: "GraphQL", level: 70, category: "backend" },
+  {
+    name: "Node.js",
+    category: "backend",
+    logos: [{ Icon: SiNodedotjs, colorClass: "text-[#339933]" }],
+  },
+  {
+    name: "Express",
+    category: "backend",
+    logos: [{ Icon: SiExpress, colorClass: "text-foreground" }],
+  },
+  {
+    name: "MongoDB",
+    category: "backend",
+    logos: [{ Icon: SiMongodb, colorClass: "text-[#47A248]" }],
+  },
+  {
+    name: "PostgreSQL",
+    category: "backend",
+    logos: [{ Icon: SiPostgresql, colorClass: "text-[#4169E1]" }],
+  },
+  {
+    name: "GraphQL",
+    category: "backend",
+    logos: [{ Icon: SiGraphql, colorClass: "text-[#E10098]" }],
+  },
 
-  { name: "Git/GitHub", level: 100, category: "tools" },
-  { name: "Docker", level: 70, category: "tools" },
-  { name: "Figma", level: 70, category: "tools" },
-  { name: "VS Code", level: 100, category: "tools" },
+  {
+    name: "Git/GitHub",
+    category: "tools",
+    logos: [
+      { Icon: SiGit, colorClass: "text-[#F05032]" },
+      { Icon: SiGithub, colorClass: "text-foreground" },
+    ],
+  },
+  {
+    name: "Docker",
+    category: "tools",
+    logos: [{ Icon: SiDocker, colorClass: "text-[#2496ED]" }],
+  },
+  {
+    name: "Figma",
+    category: "tools",
+    logos: [{ Icon: SiFigma, colorClass: "text-[#F24E1E]" }],
+  },
+  {
+    name: "VS Code",
+    category: "tools",
+    logos: [{ Icon: VscVscode, colorClass: "text-[#007ACC]" }],
+  },
 ];
 
 const categories = ["all", "frontend", "backend", "tools"];
@@ -58,29 +143,26 @@ export const SkillSection = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-3xl mx-auto">
-          {filteredSkills.map((skill, key) => (
+          {filteredSkills.map((skill) => (
             <div
-              key={key}
-              className="bg-card p-3 rounded-lg shadow-sm card-hover max-w-s mx-auto w-full"
+              key={skill.name}
+              className="group bg-card/80 backdrop-blur-sm border border-border/60 p-4 rounded-xl shadow-sm card-hover hover:border-primary/50 transition-all duration-300 flex items-center gap-4 w-full"
             >
-              <div className="text-left mb-3">
-                <h3 className="font-semibold text-lg">
-                  {skill.name}
-                </h3>
+              <div className="w-12 h-12 rounded-lg bg-secondary/70 flex items-center justify-center gap-1 shrink-0 transition-transform duration-300 group-hover:scale-110">
+                {skill.logos.map(({ Icon, colorClass }, index) => (
+                  <Icon
+                    key={index}
+                    aria-hidden="true"
+                    className={`${
+                      skill.logos.length > 1 ? "text-xl" : "text-2xl"
+                    } ${colorClass}`}
+                  />
+                ))}
               </div>
 
-              <div className="w-full bg-secondary/50 rounded-full overflow-hidden h-2">
-                <div
-                  className="bg-primary h-2 rounded-full origin-left animate-[grow_1.5s_ease-out]"
-                  style={{ width: `${skill.level}%` }}
-                />
-              </div>
-
-              <div className="text-right mt-1">
-                <span className="text-sm text-muted-foreground">
-                  {skill.level}%
-                </span>
-              </div>
+              <h3 className="font-semibold text-lg text-left">
+                {skill.name}
+              </h3>
             </div>
           ))}
         </div>

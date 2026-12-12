@@ -46,7 +46,7 @@ export const AboutMe = () => {
           <div className="space-y-7">
 
             <h3 className="text-3xl md:text-4xl font-bold leading-tight text-foreground">
-              Passionate Web Developer &
+              Passionate FullStack Web Developer &
               <span className="text-primary"> Tech Creator</span>
             </h3>
 
